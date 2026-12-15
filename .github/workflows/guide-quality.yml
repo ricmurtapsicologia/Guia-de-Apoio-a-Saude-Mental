@@ -1,0 +1,44 @@
+name: Guide quality — DEOA
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'privacidade.html'
+      - 'assets/**'
+      - 'tests/**'
+      - '.github/workflows/guide-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated QA tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0 lighthouse@12.8.2
+          npx playwright install chromium
+      - name: Serve candidate
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/guide-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8766/ >/dev/null && break; sleep 1; done
+      - name: Browser and regression checks
+        run: node tests/guide-browser.mjs
+      - name: Lighthouse mobile laboratory
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          npx --no-install lighthouse http://127.0.0.1:8766/ --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/guide-lh.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('/tmp/guide-lh.json','utf8'));
+          const scores=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]));
+          console.log('GUIDE_LIGHTHOUSE '+JSON.stringify({scores,lcp:r.audits['largest-contentful-paint']?.numericValue,tbt:r.audits['total-blocking-time']?.numericValue,cls:r.audits['cumulative-layout-shift']?.numericValue}));
+          console.log('FAILED_AUDITS '+JSON.stringify(Object.values(r.audits).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,score:a.score,title:a.title}))));
+          for(const [k,min] of Object.entries({performance:.90,accessibility:.95,'best-practices':.95,seo:.90}))assert.ok(scores[k]>=min,k+' below '+min);
+          JS
