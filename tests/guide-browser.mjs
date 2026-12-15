@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-const root='http://127.0.0.1:8766/';
+const root=process.env.GUIDE_URL || 'http://127.0.0.1:8766/';
 const h=fs.readFileSync('index.html','utf8');
 assert.match(h,/name="guide-release" content="2\.1\.0"/);
 assert.doesNotMatch(h,/<script\s+src=|<link[^>]+rel="stylesheet"|ric-analytics\.js|innerHTML/);
@@ -15,6 +15,7 @@ try{
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('request',r=>{if(!r.url().startsWith(root)&&!r.url().startsWith('data:'))external.push(r.url())});
   await page.goto(root);
+  assert.equal(await page.locator('meta[name="guide-release"]').getAttribute('content'),'2.1.0');
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('.topic').count(),10);
   assert.equal(await page.locator('.trail').count(),4);
