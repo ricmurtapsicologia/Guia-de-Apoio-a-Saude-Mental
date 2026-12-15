@@ -7,6 +7,14 @@ on:
       - 'assets/**'
       - 'tests/**'
       - '.github/workflows/guide-quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'privacidade.html'
+      - 'assets/**'
+      - 'tests/**'
+      - '.github/workflows/guide-quality.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,5 +48,31 @@ jobs:
           const scores=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]));
           console.log('GUIDE_LIGHTHOUSE '+JSON.stringify({scores,lcp:r.audits['largest-contentful-paint']?.numericValue,tbt:r.audits['total-blocking-time']?.numericValue,cls:r.audits['cumulative-layout-shift']?.numericValue}));
           console.log('FAILED_AUDITS '+JSON.stringify(Object.values(r.audits).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,score:a.score,title:a.title}))));
+          for(const [k,min] of Object.entries({performance:.90,accessibility:.95,'best-practices':.95,seo:.90}))assert.ok(scores[k]>=min,k+' below '+min);
+          JS
+      - name: Production read-only smoke and regression
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GUIDE_URL: https://ricmurtapsicologia.github.io/Guia-de-Apoio-a-Saude-Mental/
+        run: |
+          for i in {1..30}; do
+            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="2.1.0"'; then
+              echo 'PRODUCTION_RELEASE_READY'
+              break
+            fi
+            sleep 8
+          done
+          node tests/guide-browser.mjs
+      - name: Production Lighthouse
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          npx --no-install lighthouse https://ricmurtapsicologia.github.io/Guia-de-Apoio-a-Saude-Mental/ --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/guide-prod.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('/tmp/guide-prod.json','utf8'));
+          const scores=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]));
+          console.log('PRODUCTION_LIGHTHOUSE '+JSON.stringify({scores,lcp:r.audits['largest-contentful-paint']?.numericValue,tbt:r.audits['total-blocking-time']?.numericValue,cls:r.audits['cumulative-layout-shift']?.numericValue}));
           for(const [k,min] of Object.entries({performance:.90,accessibility:.95,'best-practices':.95,seo:.90}))assert.ok(scores[k]>=min,k+' below '+min);
           JS
