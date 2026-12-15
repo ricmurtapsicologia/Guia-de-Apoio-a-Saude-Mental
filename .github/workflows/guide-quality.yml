@@ -56,7 +56,7 @@ jobs:
           GUIDE_URL: https://ricmurtapsicologia.github.io/Guia-de-Apoio-a-Saude-Mental/
         run: |
           for i in {1..30}; do
-            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="2.1.0"'; then
+            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="2.2.0"'; then
               echo 'PRODUCTION_RELEASE_READY'
               break
             fi

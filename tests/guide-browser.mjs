@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { chromium } from 'playwright';
 const root=process.env.GUIDE_URL || 'http://127.0.0.1:8766/';
 const h=fs.readFileSync('index.html','utf8');
-assert.match(h,/name="guide-release" content="2\.1\.0"/);
+assert.match(h,/name="guide-release" content="2\.2\.0"/);
 assert.doesNotMatch(h,/<script\s+src=|<link[^>]+rel="stylesheet"|ric-analytics\.js|innerHTML/);
 assert.match(h,/href="tel:192"/); assert.match(h,/href="tel:188"/);
 assert.match(h,/viewBox="0 0 37 37"/);
@@ -15,13 +15,28 @@ try{
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('request',r=>{if(!r.url().startsWith(root)&&!r.url().startsWith('data:'))external.push(r.url())});
   await page.goto(root);
-  assert.equal(await page.locator('meta[name="guide-release"]').getAttribute('content'),'2.1.0');
+  assert.equal(await page.locator('meta[name="guide-release"]').getAttribute('content'),'2.2.0');
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('.topic').count(),10);
   assert.equal(await page.locator('.trail').count(),4);
   assert.equal(await page.locator('#qrcode svg').count(),1);
   assert.ok(await page.getByRole('link',{name:'Urgência',exact:true}).isVisible());
-  assert.ok(await page.getByRole('link',{name:'Conhecer a Jornada Terapêutica'}).isVisible());
+  assert.equal(await page.locator('a[href*="Inicio-de-Jornada-Terapeutica"]').count(),0);
+  assert.equal(await page.locator('.topic-depth').count(),10);
+  assert.equal(await page.locator('.resource-disclosure').count(),3);
+  assert.equal(await page.locator('.resource-disclosure[open]').count(),0);
+  await page.locator('.resource-disclosure summary').first().click();
+  assert.ok(await page.locator('.resource-disclosure').first().evaluate(e=>e.open));
+  await page.locator('.resource-disclosure summary').first().click();
+  if(width<=640){
+   const symmetry=await page.evaluate(()=>{
+    const sections=[...document.querySelectorAll('.hero-card,.notice-card,.crisis-card,.section-shell,.contact-card')].map(e=>e.getBoundingClientRect());
+    const nav=[...document.querySelectorAll('.nav-links a')].map(e=>e.getBoundingClientRect());
+    const contacts=[...document.querySelectorAll('.contact-actions .btn')].map(e=>e.getBoundingClientRect());
+    return {sections:sections.every(r=>Math.abs(r.left-sections[0].left)<=1 && Math.abs(r.right-sections[0].right)<=1),nav:nav.length===4&&nav.every(r=>Math.abs(r.width-nav[0].width)<=1&&Math.abs(r.top-nav[0].top)<=1),contact:contacts.length===2&&Math.abs(contacts[0].width-contacts[1].width)<=1};
+   });
+   assert.deepEqual(symmetry,{sections:true,nav:true,contact:true});
+  }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.getAttribute('href').slice(1)))));
   for(const state of ['ok','alerta','mal']){
