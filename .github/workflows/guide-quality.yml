@@ -2,16 +2,22 @@ name: Guide quality — DEOA
 on:
   pull_request:
     paths:
-      - 'index.html'
-      - 'privacidade.html'
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - 'midia/**'
+      - 'sitemap.xml'
       - 'assets/**'
       - 'tests/**'
       - '.github/workflows/guide-quality.yml'
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'privacidade.html'
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - 'midia/**'
+      - 'sitemap.xml'
       - 'assets/**'
       - 'tests/**'
       - '.github/workflows/guide-quality.yml'
@@ -29,7 +35,7 @@ jobs:
           node-version: '22'
       - name: Install isolated QA tools
         run: |
-          npm install --no-save --no-package-lock playwright@1.57.0 lighthouse@12.8.2
+          npm install --no-save --no-package-lock playwright@1.57.0 lighthouse@12.8.2 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Serve candidate
         run: |
@@ -55,13 +61,16 @@ jobs:
         env:
           GUIDE_URL: https://ricmurtapsicologia.github.io/Guia-de-Apoio-a-Saude-Mental/
         run: |
+          ready=0
           for i in {1..30}; do
-            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="2.2.0"'; then
+            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="3.0.0"'; then
               echo 'PRODUCTION_RELEASE_READY'
+              ready=1
               break
             fi
             sleep 8
           done
+          test "$ready" -eq 1
           node tests/guide-browser.mjs
       - name: Production Lighthouse
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
