@@ -122,3 +122,16 @@ if (document.querySelector('[data-guide-home]')) {
     shareStatus.replaceChildren('Copie o endereço do guia: ', publicLink);
   });
 }
+
+const players = document.querySelectorAll('audio, video');
+for (const player of players) {
+  player.addEventListener('play', () => {
+    for (const other of players) {
+      if (other !== player && !other.paused) other.pause();
+    }
+  });
+  const disclosure = player.closest('details');
+  disclosure?.addEventListener('toggle', () => {
+    if (!disclosure.open) player.pause();
+  });
+}

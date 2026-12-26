@@ -63,7 +63,7 @@ jobs:
         run: |
           ready=0
           for i in {1..30}; do
-            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="3.0.0"'; then
+            if curl -fsS --max-time 10 "${GUIDE_URL}?release=${GITHUB_SHA}" | grep -Fq 'name="guide-release" content="3.1.0"'; then
               echo 'PRODUCTION_RELEASE_READY'
               ready=1
               break

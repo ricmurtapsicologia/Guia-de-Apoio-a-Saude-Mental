@@ -18,7 +18,7 @@ async function auditRoute(page, route, width) {
   const response = await page.goto(new URL(route, root).href);
   assert.equal(response.status(), 200, route);
   assert.equal(await page.locator('html').getAttribute('lang'), 'pt-BR');
-  assert.equal(await page.locator('meta[name="guide-release"]').getAttribute('content'), '3.0.0');
+  assert.equal(await page.locator('meta[name="guide-release"]').getAttribute('content'), '3.1.0');
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),
     liveHome + (route === 'index.html' ? '' : route));
   assert.equal(await page.locator('h1').count(), 1);
@@ -26,7 +26,34 @@ async function auditRoute(page, route, width) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     'Horizontal overflow on ' + route + ' at ' + width);
 
+  if (route === 'temas.html') {
+    const cards = await page.locator('.topic').evaluateAll(nodes =>
+      nodes.map(node => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        return { x, y, width, height };
+      }));
+    assert.equal(cards.length, 10);
+    if (width < 720) {
+      assert.ok(cards.every(card => card.x === cards[0].x && card.width === cards[0].width));
+    } else {
+      for (let start = 0; start < cards.length; start += 2) {
+        const [left, right] = cards.slice(start, start + 2);
+        assert.equal(left.y, right.y, 'Misaligned topic row');
+        assert.ok(Math.abs(left.width - right.width) <= 1 && Math.abs(left.height - right.height) <= 1);
+      }
+    }
+  }
+
   if (width === 320) {
+    if (route === 'apoio.html') {
+      assert.ok(await page.locator('main a[href="tel:192"]').evaluate(link =>
+        link.getBoundingClientRect().bottom <= visualViewport.height), 'Urgent action below first viewport');
+    }
+    const textSize = await page.addStyleTag({ content: 'html {font-size:200% !important}' });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+      'Horizontal overflow with enlarged text on ' + route);
+    await textSize.evaluate(node => node.remove());
+
     const locals = await page.locator('a[href]').evaluateAll((anchors) => anchors.map((a) => a.href));
     for (const href of new Set(locals)) {
       if (!href.startsWith(root.href) || linksChecked.has(href)) continue;
@@ -57,9 +84,9 @@ async function auditRoute(page, route, width) {
 }
 
 try {
-  for (const width of [320, 390, 768, 1280]) {
+  for (const width of [320, 390, 540, 768, 1024, 1280, 1920]) {
     const mobile = width < 768;
-    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: mobile,
+    const context = await browser.newContext({ viewport: { width, height: width === 320 ? 568 : 844 }, isMobile: mobile,
       hasTouch: mobile, reducedMotion: 'reduce' });
     const page = await context.newPage();
     const errors = [];
@@ -85,6 +112,9 @@ try {
   const page = await context.newPage();
   await page.goto(root.href);
   assert.ok(await page.locator('.hero-media').evaluate((image) => image.complete && image.naturalWidth > 0));
+  assert.ok(await page.locator('.hero').evaluate(hero =>
+    hero.querySelector('#comecar').getBoundingClientRect().bottom <=
+      hero.querySelector('.hero-media').getBoundingClientRect().top));
   assert.ok(await page.locator('meta[property="og:image"]').getAttribute('content'));
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Ir para o conteúdo');
@@ -94,6 +124,19 @@ try {
   await page.getByRole('link', { name: 'Entender o que sinto' }).tap();
   await page.waitForURL('**/temas.html');
   assert.equal(await page.locator('.topic').count(), 10);
+  const photographs = await page.locator('.topic img').all();
+  assert.equal(photographs.length, 10);
+  const deliveredImages = new Set();
+  for (const photo of photographs) {
+    await photo.scrollIntoViewIfNeeded();
+    const source = await photo.evaluate(async img => {
+      await img.decode();
+      return img.currentSrc;
+    });
+    assert.ok(source.includes('/midia/temas/'));
+    deliveredImages.add(source);
+  }
+  assert.equal(deliveredImages.size, 10);
   await page.locator('.topic summary').nth(0).press('Enter');
   await page.locator('.topic summary').nth(1).press('Space');
   assert.equal(await page.locator('.topic[open]').count(), 1);
@@ -161,16 +204,26 @@ try {
       return element.duration;
     }) - duration) < .15);
     assert.equal(await section.locator('.detalhe p').count(), 4);
+    await audio.evaluate(element => element.play());
+    await section.getByText('Ouvir só o áudio').click();
+    await page.waitForFunction(id => document.querySelector('#video-' + id + ' audio').paused, clip);
+    await section.getByText('Ouvir só o áudio').click();
+    await audio.evaluate(element => element.play());
+    await video.evaluate(element => element.play());
+    await page.waitForFunction(id => document.querySelector('#video-' + id + ' audio').paused, clip);
+    assert.equal(await video.evaluate(element => element.paused), false);
+    await video.evaluate(element => element.pause());
     console.log('MEDIA_PASS', clip, duration, 'captions and audio');
   }
   await context.close();
 
-  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
   const fallback = await noScript.newPage();
   await fallback.goto(new URL('#apoio-imediato', root).href);
   assert.ok(await fallback.locator('#apoio-imediato a[href="tel:192"]').isVisible());
   await fallback.locator('header a[href="apoio.html"]').click();
   assert.ok(await fallback.locator('a[href="tel:192"]').isVisible());
+  assert.ok(await fallback.locator('a[href="tel:192"]').evaluate(link => link.getBoundingClientRect().bottom <= innerHeight));
   assert.ok(await fallback.locator('a[href="tel:188"]').isVisible());
   await fallback.goto(new URL('praticas.html', root).href);
   assert.equal(await fallback.locator('.passos li:visible').count(), 4);
