@@ -1,0 +1,59 @@
+/* Identidade digital Richelmy Murta — apresentação compartilhada, sem dependências. */
+:root{--rm-petrol:#103c39;--rm-ivory:#f6f4ed;--rm-light:#e5ebe3;--rm-gold:#ded0a9;--rm-ink:#193c38;--rm-border:#d4dfd7}
+body{background:var(--rm-ivory)}
+.rm-unified-header{position:relative;z-index:5;background:var(--rm-ivory);color:var(--rm-ink);border-bottom:1px solid var(--rm-border);box-shadow:none;text-align:left}
+.rm-unified-header .rm-header-inner{width:min(1180px,calc(100% - 64px));height:auto;min-height:80px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;flex-wrap:wrap}
+.rm-unified-header .rm-brand{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--rm-petrol);line-height:1.1;white-space:normal;font-family:system-ui,sans-serif;min-width:0;max-width:100%;font-weight:700;letter-spacing:.055em;font-size:.96rem;text-transform:uppercase;margin:0}
+.rm-unified-header .rm-brand span{font-weight:500;font-size:.68rem;letter-spacing:.12em}
+.rm-unified-header .rm-unified-nav{display:flex;position:static;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 24px;width:auto;max-width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.rm-unified-header .rm-unified-nav a{font:600 .86rem/1.3 system-ui,sans-serif;display:inline-flex;align-items:center;min-height:44px;color:var(--rm-petrol);text-decoration:none;padding:0;overflow-wrap:anywhere}
+.rm-unified-header .rm-unified-nav a:hover{text-decoration:underline}
+.rm-unified-header .rm-menu-toggle{display:none;width:auto;margin:0;padding:8px 12px;min-height:44px;border:1px solid #9cafa5;border-radius:7px;background:transparent;color:var(--rm-petrol);font:600 .85rem/1.2 system-ui,sans-serif;box-shadow:none;transform:none}
+.rm-unified-header .rm-urgent{flex:none;min-height:44px;padding:.55rem .75rem;font-size:.82rem}
+.rm-unified-hero{background:var(--rm-petrol);color:var(--rm-ivory);margin:0;padding:clamp(28px,4vw,58px) 0;border:0;border-radius:0;box-shadow:none;text-align:left;display:block;min-height:0;overflow:visible}
+.rm-unified-hero .rm-hero-grid{width:min(1180px,calc(100% - 64px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,68px)}
+.rm-unified-hero .rm-hero-copy{padding:0;min-width:0;display:block;background:transparent;border:0;border-radius:0}
+.rm-unified-hero .rm-hero-kicker{font:700 .73rem/1.4 system-ui,sans-serif;color:var(--rm-gold);letter-spacing:.13em;text-transform:uppercase;margin:0 0 14px}
+.rm-unified-hero .rm-hero-title{max-width:14ch;font:400 clamp(2.4rem,4.6vw,4.45rem)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:var(--rm-ivory);margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.rm-unified-hero .rm-hero-description{font:400 clamp(1rem,1.5vw,1.15rem)/1.6 system-ui,sans-serif;color:#e5ebe3;max-width:42ch;margin:20px 0 24px}
+.rm-unified-hero .rm-hero-button{font:650 .95rem/1.3 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;max-width:100%;padding:12px 20px;border:1px solid var(--rm-gold);border-radius:7px;background:var(--rm-gold);color:#103c39!important;text-align:center;text-decoration:none!important;box-shadow:none;white-space:normal;transform:none}
+.rm-unified-hero .rm-hero-button:hover{background:#f2e4c0}
+.rm-unified-hero .rm-hero-topics{font:400 .82rem/1.55 system-ui,sans-serif;color:#d7e4da;margin:19px 0 0;max-width:45ch;overflow-wrap:anywhere}
+.rm-unified-hero .rm-hero-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;min-height:0;max-height:none;border-radius:14px;background:#36574b}
+.rm-unified-footer{display:block;background:var(--rm-petrol);color:var(--rm-ivory);border:0;margin:0;padding:30px 0;box-shadow:none;text-align:left}
+.rm-unified-footer .rm-footer-inner{width:min(1180px,calc(100% - 64px));margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 30px}
+.rm-unified-footer .rm-footer-brand{font:600 1.05rem/1.4 system-ui,sans-serif;color:var(--rm-ivory);overflow-wrap:anywhere}
+.rm-unified-footer .rm-footer-motto{font:400 .88rem/1.5 system-ui,sans-serif;color:#e5ebe3;margin:5px 0}
+.rm-unified-footer .rm-footer-crp{font:400 .78rem/1.5 system-ui,sans-serif;color:#e5ebe3;margin:0}
+.rm-unified-footer .rm-footer-links{display:flex;align-items:center;gap:2px 18px;flex-wrap:wrap;max-width:100%;min-width:0}
+.rm-unified-footer .rm-footer-links a,.rm-unified-footer .rm-footer-links button{font:500 .84rem/1.4 system-ui,sans-serif;color:var(--rm-ivory);display:inline-flex;align-items:center;min-height:44px;max-width:100%;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.rm-unified-footer .rm-footer-links button{background:transparent;border:1px solid #a7b9ac;border-radius:7px;padding:8px 12px;width:auto;margin:0}
+.rm-unified-footer [hidden]{display:none!important}
+.rm-unified-footer #guia-share-status{color:#e5ebe3}
+.rm-unified-header a:focus-visible,.rm-unified-header button:focus-visible,.rm-unified-hero a:focus-visible,.rm-unified-footer a:focus-visible,.rm-unified-footer button:focus-visible{outline:3px solid #af791f;outline-offset:4px}
+@media(max-width:760px){
+ .rm-unified-header .rm-header-inner,.rm-unified-hero .rm-hero-grid,.rm-unified-footer .rm-footer-inner{width:calc(100% - 32px)}
+ .rm-unified-header .rm-header-inner{min-height:66px;gap:4px 10px;padding:10px 0}
+ .rm-unified-header .rm-unified-nav{width:100%;justify-content:flex-start;gap:0 16px}
+ .rm-unified-header.rm-menu-enabled .rm-menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .rm-unified-header.rm-menu-enabled .rm-unified-nav:not(.is-open){display:none}
+ .rm-unified-hero{padding:16px 0 28px}
+ .rm-unified-hero .rm-hero-grid{grid-template-columns:minmax(0,1fr);gap:23px}
+ .rm-unified-hero .rm-hero-image{grid-row:1;aspect-ratio:16/9;border-radius:10px}
+ .rm-unified-hero .rm-hero-title{font-size:clamp(2.05rem,8vw,3.1rem);max-width:18ch}
+ .rm-unified-hero .rm-hero-description{margin:14px 0 19px}
+ .rm-unified-hero .rm-hero-topics{margin-top:14px}
+ .rm-unified-footer .rm-footer-inner{flex-direction:column;text-align:center;gap:12px}
+ .rm-unified-footer .rm-footer-links{justify-content:center}
+}
+/* Neutralize only legacy landing wrappers; clinical content below is untouched. */
+.rm-clinical-hero:has(>.rm-unified-hero){display:block;min-height:0;margin:0;border-radius:0;background:transparent;overflow:visible;color:inherit}
+.rm-unified-hero .rm-hero-image{grid-area:auto}
+.rm-unified-hero .rm-hero-image[src*="assets/hero.webp"]{object-position:center 52%}
+@media(max-width:760px){.rm-unified-header .rm-unified-nav{flex-direction:row;align-items:center}.rm-unified-hero .rm-hero-image{grid-row:1;grid-column:1}}
+.rm-unified-header .rm-menu-toggle{gap:6px}
+@media(max-width:760px){
+ .rm-unified-header .rm-menu-toggle{margin-left:auto}
+ .rm-unified-header .rm-urgent{order:3;width:100%}
+ .rm-unified-header .rm-unified-nav{order:4}
+}

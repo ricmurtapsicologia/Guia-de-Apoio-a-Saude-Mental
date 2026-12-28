@@ -135,3 +135,6 @@ for (const player of players) {
     if (!disclosure.open) player.pause();
   });
 }
+
+// Navegação responsiva, com links disponíveis se o JavaScript estiver desativado.
+{const header=document.querySelector('.rm-unified-header');const toggle=header?.querySelector('#nav-toggle');const nav=header?.querySelector('#navigation');if(toggle&&nav){header.classList.add('rm-menu-enabled');const close=()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open')};toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});header.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){close();toggle.focus()}});}}

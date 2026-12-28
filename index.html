@@ -32,23 +32,23 @@
 <meta name="referrer" content="no-referrer">
 <title>Guia de Apoio à Saúde Mental | Richelmy Murta</title>
 <link rel="stylesheet" href="estilo.css">
-<script src="guia.js" defer></script>
+<script src="guia.js?v=20261227.1" defer></script>
+<link rel="stylesheet" href="assets/rm-unified.css">
+<meta name="rm-blueprint-release" content="2026-12-27.1">
 </head><body>
 <a class="skip btn" href="#conteudo">Ir para o conteúdo</a>
-<header class="topo">
-<div class="frame"><a class="marca" href="index.html"><b aria-hidden="true">RM</b> Guia de Apoio</a>
-<a class="btn urg" href="apoio.html">Apoio imediato</a>
-<nav aria-label="Navegação principal"><a href="temas.html">Temas</a><a href="praticas.html">Práticas</a><a href="checkin.html">Check-in</a></nav>
-</div></header>
-<main class="frame" id="conteudo" tabindex="-1">
-<div class="hero" id="inicio" data-guide-home>
-<div class="hero-text">
-<p class="kicker">Guia de Apoio à Saúde Mental</p>
-<h1>Qual o próximo passo possível hoje?</h1>
-<p class="hero-copy">Encontre um tema, experimente uma prática ou faça uma pausa para perceber como você está.</p>
-<a class="btn" href="#comecar">Escolher por onde começar</a>
-</div>
-<section class="bloco" id="comecar">
+<header class="rm-unified-header"><div class="rm-header-inner">
+<a class="rm-brand" href="index.html">Richelmy Murta<span>Psicologia Clínica</span></a>
+<a class="btn urg rm-urgent" href="apoio.html">Apoio imediato</a><button class="rm-menu-toggle" id="nav-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menu <span aria-hidden="true">☰</span></button>
+<nav id="navigation" class="rm-unified-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="temas.html">Temas</a><a href="praticas.html">Práticas</a><a href="checkin.html">Check-in</a><a href="recursos.html#contato">Sobre</a></nav></div></header>
+<main id="conteudo" tabindex="-1">
+<section class="rm-unified-intro" id="inicio" data-guide-home aria-labelledby="rm-hero-title"><div class="rm-unified-hero"><div class="rm-hero-grid">
+<div class="rm-hero-copy"><p class="rm-hero-kicker">Um espaço de cuidado</p><h1 class="rm-hero-title" id="rm-hero-title">Guia de Apoio à Saúde Mental</h1>
+<p class="rm-hero-description">Encontre um tema, experimente uma prática ou faça uma pausa para perceber como você está.</p><a class="rm-hero-button" href="#comecar">Escolher por onde começar <span aria-hidden="true">→</span></a>
+<p class="rm-hero-topics">Psicoeducação · Práticas · Autocuidado</p></div>
+<img class="rm-hero-image hero-media" src="midia/blueprint-guia.webp" width="1120" height="745" alt="Lago tranquilo refletindo uma floresta e montanhas" fetchpriority="high">
+</div></div></section>
+<div class="frame"><section class="bloco" id="comecar">
 <h2>O que você precisa agora?</h2>
 <div class="trio">
 <article class="cartao" id="biblioteca"><span class="sinal" aria-hidden="true">≡</span><h3><a href="temas.html">Entender o que sinto</a></h3><p>Explore ansiedade, sono, luto e outros temas.</p></article>
@@ -56,8 +56,6 @@
 <article class="cartao" id="checkin"><span class="sinal" aria-hidden="true">○</span><h3><a href="checkin.html">Fazer um check-in</a></h3><p>Observe como você está. Suas escolhas ficam no navegador.</p></article>
 </div>
 </section>
-<img class="hero-media" src="midia/janela.webp" srcset="midia/janela-560.webp 560w, midia/janela.webp 1120w" sizes="(max-width: 670px) 95vw, 54vw" width="1120" height="747" alt="">
-</div>
 <section class="chamada bloco" id="videos">
 <img src="midia/caderno.webp" width="960" height="540" loading="lazy" alt="">
 <div><p class="kicker">Vídeo, áudio e texto</p><h2>Conheça o guia</h2>
@@ -67,9 +65,9 @@
 <div class="bloco estreito small" id="apoio-imediato">
 <p><strong><a href="apoio.html">Precisa de apoio imediato?</a></strong> Em risco imediato, ligue para o <a href="tel:192">SAMU 192</a>.</p>
 <p>Este guia é psicoeducativo, não realiza diagnóstico e não substitui psicoterapia, avaliação médica ou atendimento de urgência.</p>
-</div></main>
-<footer class="rodape"><div class="frame">
-<div><strong>Richelmy Murta Pinto</strong><p class="small">Psicólogo · CRP 04/54.383</p></div>
-<div class="rodape-links"><a id="referencias" href="recursos.html#referencias">Fontes</a><a id="ferramentas" href="recursos.html#ferramentas">Ferramentas</a><a id="contato" href="recursos.html#contato">Contato profissional</a><a href="privacidade.html">Privacidade</a><button type="button" class="btn sec" id="compartilhar" hidden>Compartilhar guia</button></div><div id="guia-share-status" class="small" role="status"></div>
+</div></div></main>
+<footer class="rm-unified-footer"><div class="rm-footer-inner">
+<div><strong class="rm-footer-brand">Richelmy Murta | Psicologia Clínica</strong><p class="rm-footer-motto">Proteger vidas. Compreender pessoas.</p><p class="rm-footer-crp" id="registro-profissional">CRP 04/54.383</p></div>
+<div class="rm-footer-links"><a href="privacidade.html">Privacidade</a><a href="#registro-profissional">Registro profissional</a><a href="recursos.html#contato">Sobre</a><a id="referencias" href="recursos.html#referencias">Fontes</a><a id="ferramentas" href="recursos.html#ferramentas">Ferramentas</a><a id="contato" href="recursos.html#contato">Contato profissional</a><button type="button" class="btn sec" id="compartilhar" hidden>Compartilhar guia</button></div><div id="guia-share-status" class="small" role="status"></div>
 </div></footer>
 </body></html>

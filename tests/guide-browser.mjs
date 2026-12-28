@@ -112,9 +112,10 @@ try {
   const page = await context.newPage();
   await page.goto(root.href);
   assert.ok(await page.locator('.hero-media').evaluate((image) => image.complete && image.naturalWidth > 0));
-  assert.ok(await page.locator('.hero').evaluate(hero =>
-    hero.querySelector('#comecar').getBoundingClientRect().bottom <=
-      hero.querySelector('.hero-media').getBoundingClientRect().top));
+  assert.ok(await page.locator('[data-guide-home]').evaluate(hero =>
+    hero.querySelector('.hero-media').getBoundingClientRect().bottom <=
+      hero.querySelector('h1').getBoundingClientRect().top &&
+    hero.getBoundingClientRect().bottom <= document.querySelector('#comecar').getBoundingClientRect().top));
   assert.ok(await page.locator('meta[property="og:image"]').getAttribute('content'));
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Ir para o conteúdo');
